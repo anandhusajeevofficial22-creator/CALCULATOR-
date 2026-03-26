@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="stylesheet" href="styleCalc.css"> 
+</head>
+<body>
+     <div class="container">
+          <form action="">
+               <p>CALCULATOR</p>
+
+               <input type="text" id="screen">
+               <br>
+               <input class="button number" type="button" value="%" onclick="buttonclick(value)">
+               <input class="button function" type="button" value="CE" onclick="clearEntry()">
+               <input class="button function" type="button" value="C" onclick="clearAll()">
+               <input class="button operator" type="button" value="⌫" onclick="backspace()">
+               <br>
+
+               <input class="button operator" type="button" value="1/x" onclick="reciprocal()">
+               <input class="button operator" type="button" value="x²" onclick="square()">
+               <input class="button operator" type="button" value="√x" onclick="squareRoot()">
+               <input class="button operator" type="button" value="+" onclick="buttonclick(value)" style="background-color: orange;">
+
+               <br>
+               <input class="button number" type="button" value="7" onclick="buttonclick(value)">
+               <input class="button number" type="button" value="8" onclick="buttonclick(value)">
+               <input class="button number" type="button" value="9" onclick="buttonclick(value)">
+               <input class="button operator" type="button" value="-" onclick="buttonclick(value)" style="background-color: orange;">
+               <br>
+               <input class="button number" type="button" value="4" onclick="buttonclick(value)">
+               <input class="button number" type="button" value="5" onclick="buttonclick(value)">
+               <input class="button number" type="button" value="6" onclick="buttonclick(value)">
+               <input class="button operator" type="button" value="*" onclick="buttonclick(value)" style="background-color: orange;">
+               <br>
+               <input class="button number" type="button" value="1" onclick="buttonclick(value)">
+               <input class="button number" type="button" value="2" onclick="buttonclick(value)">
+               <input class="button number" type="button" value="3" onclick="buttonclick(value)">
+               <input class="button operator" type="button" value="÷" onclick="buttonclick(value)" style="background-color: orange;">
+               <br>
+               <input class="button operator" type="button" value="±" onclick="buttonclick(value)">
+               <input class="button number" type="button" value="0" onclick="buttonclick(value)">
+               <input class="button number" type="button" value="." onclick="buttonclick(value)">
+               <input class="button equal" type="button" value="=" onclick="findresult ()" style="background-color: orange;">
+
+          </form>
+     </div>
+
+
+     <script>
+          var screen = document.getElementById('screen');
+
+          function buttonclick(value){
+               screen.value += value;
+          }    
+          function clearAll(){
+               screen.value = '';
+          }
+          function clearEntry(){
+               screen.value = screen.value.slice(0, -1);
+          }
+          function backspace(){
+               screen.value = screen.value.slice(0, -1);
+          }
+          function reciprocal() {
+               try {
+                    screen.value = 1 / eval(screen.value || 1);
+               } catch {
+                    screen.value = "Error";
+               }
+          }
+           function square() {
+               try {
+                    screen.value = Math.pow(eval(screen.value || 0), 2);
+               } catch {
+                    screen.value = "Error";
+               }
+          }
+          function squareRoot() {
+               try {
+                    screen.value = Math.sqrt(eval(screen.value || 0));
+               } catch {
+                    screen.value = "Error";
+               }
+          }
+          function toggleSign() {
+               if (screen.value) {
+                    if (screen.value.startsWith('-')) {
+                         screen.value = screen.value.slice(1);
+                    } else {
+                         screen.value = '-' + screen.value;
+                    }
+               }
+          }
+
+          function findresult() {
+               try {
+                    screen.value = eval(screen.value);
+               } catch {
+                    screen.value = "Error";
+               }
+          }
+     </script>
+</body>
+</html>

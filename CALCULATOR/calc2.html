@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Calculator</title>
+     <style>
+          body {
+               background-color: #000;
+               display: flex;
+               justify-content: center;
+               align-items: center;
+               height: 100vh;
+               font-family: Arial, sans-serif;
+          }
+
+          .calculator {
+               background-color: #111;
+               border: 2px solid #555;
+               border-radius: 15px;
+               padding: 20px;
+               width: 280px;
+               box-shadow: 0px 0px 15px rgba(255, 165, 0, 0.2);
+          }
+
+          h1 {
+               text-align: center;
+               color: white;
+               margin-bottom: 15px;
+          }
+
+          #result {
+               width: 100%;
+               height: 60px;
+               background-color: #000;
+               color: #fff;
+               border: 2px solid orange;
+               border-radius: 10px;
+               text-align: right;
+               font-size: 25px;
+               padding: 10px;
+               box-sizing: border-box;
+               margin-bottom: 15px;
+          }
+
+          .buttons {
+               display: grid;
+               grid-template-columns: repeat(4, 1fr);
+               gap: 10px;
+          }
+
+          button {
+               height: 92px;
+               width: 70px;
+               border: none;
+               border-radius: 50%;
+               font-size: 18px;
+               font-weight: bold;
+               background-color: #555;
+               color: white;
+               cursor: pointer;
+               transition: 0.2s;
+          }
+
+          button:hover {
+               background-color: #777;
+          }
+
+          .operator {
+               background-color: orange;
+               color: white;
+          }
+
+          .operator:hover {
+               background-color: #ffae42;
+          }
+
+          .equal {
+               background-color: orange;
+               color: white;
+          }
+
+          .equal:hover {
+               background-color: #ffae42;
+          }
+     </style>
+</head>
+<body>
+     <div class="calculator">
+          <h1>Calculator</h1>
+          <textarea id="result" readonly>0</textarea>
+
+          <div class="buttons">
+               <button onclick="display('%')">%</button>
+               <button onclick="clearEntry()">CE</button>
+               <button onclick="clearResult()">C</button>
+               <button onclick="deleteLast()">⌫</button>
+
+               <button onclick="display('1/')">⅟x</button>
+               <button onclick="square()">x²</button>
+               <button onclick="squareRoot()">√x</button>
+               <button class="operator" onclick="display('+')">+</button>
+
+               <button onclick="display('7')">7</button>
+               <button onclick="display('8')">8</button>
+               <button onclick="display('9')">9</button>
+               <button class="operator" onclick="display('-')">−</button>
+
+               <button onclick="display('4')">4</button>
+               <button onclick="display('5')">5</button>
+               <button onclick="display('6')">6</button>
+               <button class="operator" onclick="display('*')">×</button>
+
+               <button onclick="display('1')">1</button>
+               <button onclick="display('2')">2</button>
+               <button onclick="display('3')">3</button>
+               <button class="operator" onclick="display('÷')">÷</button>
+
+               <button onclick="toggleSign()">±</button>
+               <button onclick="display('0')">0</button>
+               <button onclick="display('.')">.</button>
+               <button class="equal" onclick="calculateResult()">=</button>
+          </div>
+     </div>
+
+     <script>
+          function display(value) {
+               const res = document.getElementById('result');
+               if (res.value === '0' || res.value === 'Error') res.value = '';
+               res.value += value;
+          }
+
+          function calculateResult() {
+               let expression = document.getElementById('result').value;
+               expression = expression.replace(/÷/g, '/').replace(/×/g, '*');
+               try {
+                    let result = eval(expression);
+                    document.getElementById('result').value = result;
+               } catch {
+                    document.getElementById('result').value = 'Error';
+               }
+          }
+
+          function clearResult() {
+               document.getElementById('result').value = '0';
+          }
+
+          function clearEntry() {
+               const res = document.getElementById('result');
+               res.value = res.value.slice(0, -1) || '0';
+          }
+
+          function deleteLast() {
+               clearEntry();
+          }
+
+          function toggleSign() {
+               const res = document.getElementById('result');
+               if (res.value.startsWith('-')) {
+                    res.value = res.value.substring(1);
+               } else if (res.value !== '0') {
+                    res.value = '-' + res.value;
+               }
+          }
+
+          function square() {
+               const res = document.getElementById('result');
+               try {
+                    res.value = Math.pow(eval(res.value), 2);
+               } catch {
+                    res.value = 'Error';
+               }
+          }
+
+          function squareRoot() {
+               const res = document.getElementById('result');
+               try {
+                    res.value = Math.sqrt(eval(res.value));
+               } catch {
+                    res.value = 'Error';
+               }
+          }
+     </script>
+</body>
+</html>
